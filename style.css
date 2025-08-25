@@ -1,0 +1,126 @@
+:root{
+  --bg-1: #071428;
+  --bg-2: #0f2b45;
+  --panel: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.04);
+  --accent: #6ee7b7;
+  --accent2: #60a5fa;
+  --danger: #fb7185;
+  --ok: #34d399;
+  --mono: "SFMono-Regular", Menlo, Monaco, "Roboto Mono", monospace;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+body{
+  background: radial-gradient(800px 300px at 10% 0%, rgba(96,165,250,0.06), transparent),
+              linear-gradient(135deg,var(--bg-1),var(--bg-2));
+  color:#e6eef6;
+  padding:18px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Header */
+header{margin-bottom:10px}
+h1{margin:0;font-size:20px}
+.subtitle{margin:6px 0 0;font-size:13px;color:rgba(230,238,246,0.7)}
+
+/* Controls */
+#controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+#controls label{display:flex;gap:8px;align-items:center;background:var(--glass);padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04)}
+#controls input[type="number"], #controls input[type="range"]{background:transparent;border:none;color:inherit;min-width:60px}
+.buttons{display:flex;gap:8px}
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.08);color:inherit;padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent));border:none;color:#04202a;font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Main layout */
+#main{display:flex;gap:18px;align-items:flex-start}
+#bb84Panel{width:36%;min-width:300px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(6px)}
+#chatPanel{flex:1;min-width:420px}
+
+/* Cards / log */
+.card{background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.03)}
+.log{height:120px;overflow:auto;padding:8px;background:rgba(0,0,0,0.35);border-radius:8px;font-family:var(--mono);font-size:13px;color:#bfe6c7}
+
+/* Qubit grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}
+.grid .col-header{font-size:13px;color:#93c5fd;padding:6px 8px}
+.qubit-row{display:flex;gap:8px;align-items:center;padding:6px 4px;border-radius:8px}
+.box{flex:1;padding:6px;border-radius:8px;background:rgba(255,255,255,0.03);text-align:center;font-family:var(--mono);font-size:13px}
+.box .small{font-size:11px;color:rgba(230,238,246,0.7)}
+
+/* Chat boxes */
+.chatRow{display:flex;gap:12px}
+.chatBox{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);flex:1}
+.messages{height:360px;overflow:auto;padding:8px;border-radius:8px;background:rgba(0,0,0,0.35);margin-bottom:8px;font-family:var(--mono)}
+.msg{margin:6px 0;padding:8px;border-radius:8px;display:inline-block;max-width:85%}
+.msg.me{background:linear-gradient(90deg,rgba(96,165,250,0.15),rgba(102,126,234,0.12));align-self:flex-end}
+.msg.peer{background:linear-gradient(90deg,rgba(110,231,183,0.12),rgba(34,197,94,0.06))}
+
+.sendRow{display:flex;gap:8px}
+.sendRow input{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(0,0,0,0.2);color:inherit}
+.sendRow button{padding:8px 12px;border-radius:8px}
+
+/* Info row */
+.infoRow{display:flex;gap:20px;justify-content:flex-start;align-items:center}
+
+/* small helpers */
+.mono{font-family:var(--mono)}
+.highlight-ok{box-shadow:0 0 10px rgba(52,211,153,0.12) inset;border:1px solid rgba(52,211,153,0.14)}
+.highlight-bad{box-shadow:0 0 10px rgba(251,113,133,0.12) inset;border:1px solid rgba(251,113,133,0.14)}
+footer{margin-top:12px;text-align:center;color:rgba(230,238,246,0.6);font-size:13px}
+
+/* Responsive */
+@media (max-width:1000px){
+  #main{flex-direction:column}
+  #bb84Panel, #chatPanel{width:100%}
+  .messages{height:220px}
+}
+/* Ensure BB84 panel and Chat panel align neatly */
+/* Ensure BB84 panel and Chat panel align neatly */
+#main {
+  align-items: stretch;   /* both panels same height */
+}
+
+/* Left BB84 Panel */
+#bb84Panel {
+  display: flex;
+  flex-direction: column;
+  height: 85vh;           /* fixed height relative to viewport */
+  overflow: hidden;       /* prevent spill over chat */
+}
+
+/* Key log scroll */
+#keyLog {
+  flex: 0 0 140px;        /* fixed height for log */
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+/* Qubit grid scrolls separately */
+#qubitGrid {
+  flex: 1;                /* take all remaining space */
+  overflow-y: auto;
+  min-height: 200px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 8px;
+}
+
+/* Right Chat Panel */
+#chatPanel {
+  display: flex;
+  flex-direction: column;
+  height: 85vh;
+  overflow: hidden;
+}
+
+/* Messages alignment */
+.messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.msg.me { align-self: flex-end; }
+.msg.peer { align-self: flex-start; }

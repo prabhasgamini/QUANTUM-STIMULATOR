@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BB84: PARTICIPANT-1 ↔ PARTICIPANT-2 (Step-by-step Visualization)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>BB84 Secure Chat — Step-by-step Key Gen</h1>
+    <p class="subtitle">PARTICIPANT-1 ↔ PARTICIPANT-2 • Spy detection visualization • Educational demo</p>
+  </header>
+
+  <div id="controls">
+    <label>Qubits to run:
+      <input id="nBits" type="number" value="24" min="8" max="200" step="1" />
+    </label>
+
+    <label>Spy intercept prob (p_spy):
+      <input id="pSpy" type="range" min="0" max="1" step="0.01" value="0.25" />
+      <span id="pSpyVal">0.25</span>
+    </label>
+
+    <label>Channel noise (p_noise):
+      <input id="pNoise" type="number" step="0.01" min="0" max="0.5" value="0.01" />
+    </label>
+
+    <label>Sample fraction:
+      <input id="sampleFrac" type="number" step="0.05" min="0.05" max="0.9" value="0.25" />
+    </label>
+
+    <label>QBER threshold:
+      <input id="qberThr" type="number" step="0.01" min="0.01" max="0.5" value="0.11" />
+    </label>
+
+    <label>Step delay (ms):
+      <input id="delay" type="number" min="50" max="2000" step="50" value="300" />
+    </label>
+
+    <div class="buttons">
+      <button id="startBtn" class="btn primary">Start Key Generation</button>
+      <button id="ffBtn" class="btn">Fast-Forward</button>
+      <button id="resetBtn" class="btn">Reset</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Left: BB84 visualization / timeline -->
+    <aside id="bb84Panel">
+      <h2>Quantum Key Distribution</h2>
+
+      <div id="summary" class="card">
+        <div><strong>Sifted length:</strong> <span id="siftLen">—</span></div>
+        <div><strong>Sample size:</strong> <span id="sampleLen">—</span></div>
+        <div><strong>QBER:</strong> <span id="qberDisplay">—</span></div>
+        <div><strong>Status:</strong> <span id="statusDisplay">Idle</span></div>
+      </div>
+
+      <div id="keyLog" class="log mono"></div>
+
+      <h3>Per-qubit visualization</h3>
+      <div id="qubitGrid" class="grid"></div>
+
+      <div id="finalKey" class="card"><strong>Final key (bits):</strong> <span id="finalKeyBits">—</span></div>
+    </aside>
+
+    <!-- Right: Chat -->
+    <section id="chatPanel">
+      <div class="chatRow">
+        <div class="chatBox">
+          <h3>PARTICIPANT-1</h3>
+          <div id="p1Msgs" class="messages"></div>
+          <div class="sendRow">
+            <input id="p1Input" type="text" placeholder="Type message..." disabled />
+            <button id="p1Send" class="btn" disabled>Send</button>
+          </div>
+        </div>
+
+        <div class="chatBox">
+          <h3>PARTICIPANT-2</h3>
+          <div id="p2Msgs" class="messages"></div>
+          <div class="sendRow">
+            <input id="p2Input" type="text" placeholder="Type message..." disabled />
+            <button id="p2Send" class="btn" disabled>Send</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card infoRow">
+        <div><strong>Key length (bits):</strong> <span id="keyLen">0</span></div>
+        <div><strong>Last cipher (hex):</strong> <span id="lastCipher">—</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Educational demo — not production crypto. Includes toy OTP XOR for chat. For real QKD you need authentication, error correction and privacy amplification.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+<!-- 
+  BB84 Secure Key Distribution Visualization
+  Author: David Bau 2024
+  License: CC0 (Public Domain)  
